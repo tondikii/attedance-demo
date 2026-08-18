@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(powershell -Command \"Copy-Item 'C:\\Users\\Engineer\\.commandcode\\plans\\attedance-prd.md' 'C:\\Users\\Engineer\\Documents\\projects\\attedance-demo\\PRD.md' -Force; Copy-Item 'C:\\Users\\Engineer\\.commandcode\\plans\\attedance-architecture.md' 'C:\\Users\\Engineer\\Documents\\projects\\attedance-demo\\ARCHITECTURE.md' -Force; Copy-Item 'C:\\Users\\Engineer\\.commandcode\\plans\\attedance-agents.md' 'C:\\Users\\Engineer\\Documents\\projects\\attedance-demo\\AGENTS.md' -Force; Write-Host 'copied'\")"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "attedance-mobile",
+    "slug": "attedance-mobile",
+    "platforms": ["android"],
+    "android": { "package": "com.attedance.mobile" }
+  }
+}

@@ -1,27 +1,32 @@
 {
   "name": "@attedance/mobile",
   "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "expo start",
-    "android": "expo run:android",
-    "lint": "eslint src --ext .ts,.tsx",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run"
-  },
+  "main": "index.ts",
   "dependencies": {
     "@attedance/shared": "workspace:*",
     "@attedance/api-client": "workspace:*",
-    "expo": "^52.0.0",
-    "expo-secure-store": "~14.0.0",
-    "expo-location": "~18.0.0",
-    "expo-image-picker": "~16.0.0",
-    "expo-notifications": "~0.29.0",
-    "react": "18.3.1",
-    "react-native": "0.76.0"
+    "expo": "~57.0.14",
+    "expo-status-bar": "~57.0.1",
+    "expo-secure-store": "~15.0.7",
+    "expo-location": "~19.0.6",
+    "expo-image-picker": "~17.0.8",
+    "expo-notifications": "~0.31.4",
+    "react": "19.2.3",
+    "react-native": "0.86.2"
   },
   "devDependencies": {
-    "typescript": "^5.7.0",
+    "@types/react": "~19.2.2",
+    "typescript": "~6.0.3",
     "vitest": "^3.0.0"
-  }
+  },
+  "scripts": {
+    "start": "expo start",
+    "dev": "expo start",
+    "android": "expo start --android",
+    "web": "expo start --web",
+    "lint": "eslint . --ext .ts,.tsx",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "private": true
 }

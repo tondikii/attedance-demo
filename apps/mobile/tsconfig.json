@@ -1,5 +1,10 @@
 {
-  "extends": "../../packages/tsconfig/base.json",
-  "compilerOptions": { "jsx": "react-jsx" },
-  "include": ["src"]
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx"
+  ]
 }

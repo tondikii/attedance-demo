@@ -2,7 +2,27 @@
   "expo": {
     "name": "attedance-mobile",
     "slug": "attedance-mobile",
-    "platforms": ["android"],
-    "android": { "package": "com.attedance.mobile" }
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "package": "com.attedance.mobile",
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      ["expo-location", { "locationWhenInUsePermission": "Aplikasi membutuhkan lokasi untuk absensi." }],
+      ["expo-image-picker", { "cameraPermission": "Aplikasi membutuhkan kamera untuk selfie absensi." }]
+    ]
   }
 }

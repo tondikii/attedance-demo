@@ -4,7 +4,13 @@ import path from "node:path";
 
 export default defineConfig({
   plugins: [solid()],
-  server: { port: 3000 },
+  server: {
+    port: 3000,
+    fs: {
+      // Allow serving modules from the monorepo root (bun isolated store).
+      allow: [path.resolve(__dirname, "../..")],
+    },
+  },
   resolve: {
     alias: {
       "@attedance/shared": path.resolve(__dirname, "../../packages/shared/src/index.ts"),

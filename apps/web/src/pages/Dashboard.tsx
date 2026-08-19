@@ -6,7 +6,6 @@
  */
 
 import { useNavigate } from "@solidjs/router";
-import { motion } from "@motionone/solid";
 import { For, Show, createMemo, createSignal } from "solid-js";
 import {
   AttendanceStatus,
@@ -14,6 +13,7 @@ import {
 } from "@attedance/shared";
 import { Badge } from "../components/Badge";
 import { EmptyState } from "../components/EmptyState";
+import { FadeIn } from "../components/motion";
 import {
   CalendarIcon,
   CheckCircleIcon,
@@ -35,33 +35,33 @@ import {
 
 const todayStr = today();
 
-function employeeDetailModal(
-  open: () => boolean,
-  setOpen: (value: boolean) => void,
-  employee: () => MockEmployee | null,
-) {
+function EmployeeDetailModal(props: {
+  open: () => boolean;
+  setOpen: (value: boolean) => void;
+  employee: () => MockEmployee | null;
+}) {
   return (
-    <Show when={open() && employee()}>
+    <Show when={props.open() && props.employee()}>
       <div class="modal" role="dialog" aria-modal="true" aria-label="Detail karyawan">
-        <div class="backdrop" onClick={() => setOpen(false)} />
+        <div class="backdrop" onClick={() => props.setOpen(false)} />
         <div class="modal-card">
           <div class="modal-header">
             <h2 class="modal-title">Detail Karyawan</h2>
-            <button type="button" class="btn-icon" aria-label="Tutup" onClick={() => setOpen(false)}>
+            <button type="button" class="btn-icon" aria-label="Tutup" onClick={() => props.setOpen(false)}>
               <CloseIcon />
             </button>
           </div>
           <div style={{ display: "flex", gap: "var(--space-md)", "align-items": "center" }}>
-            <div class="avatar">{employee()?.name.charAt(0)}</div>
+            <div class="avatar">{props.employee()?.name.charAt(0)}</div>
             <div>
-              <div style={{ "font-weight": "700" }}>{employee()?.name}</div>
+              <div style={{ "font-weight": "700" }}>{props.employee()?.name}</div>
               <div style={{ "font-size": "0.85rem", color: "var(--color-muted-foreground)" }}>
-                {employee()?.email}
+                {props.employee()?.email}
               </div>
             </div>
           </div>
           <div class="mt-md">
-            <Badge status={employee()?.status ?? UserStatus.Pending} />
+            <Badge status={props.employee()?.status ?? UserStatus.Pending} />
           </div>
           <p class="mt-md" style={{ "font-size": "0.85rem", color: "var(--color-muted-foreground)" }}>
             Detail lengkap dan riwayat kehadiran akan tersedia setelah integrasi API (Fase 3).
@@ -123,78 +123,42 @@ export default function Dashboard() {
       </div>
 
       <div class="stats-grid">
-        <motion.div
-          class="stat-card"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, delay: 0.02 }}
-          reducedMotion="user"
-        >
+        <FadeIn delay={0.02} class="stat-card">
           <div class="stat-label">
             <UsersIcon size={16} /> Total Karyawan
           </div>
           <div class="stat-value">{stats().total}</div>
-        </motion.div>
-        <motion.div
-          class="stat-card"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, delay: 0.07 }}
-          reducedMotion="user"
-        >
+        </FadeIn>
+        <FadeIn delay={0.07} class="stat-card">
           <div class="stat-label">
             <CheckCircleIcon size={16} /> Sudah Absen
           </div>
           <div class="stat-value">{stats().already}</div>
-        </motion.div>
-        <motion.div
-          class="stat-card"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, delay: 0.12 }}
-          reducedMotion="user"
-        >
+        </FadeIn>
+        <FadeIn delay={0.12} class="stat-card">
           <div class="stat-label">
             <ClockIcon size={16} /> Belum Absen
           </div>
           <div class="stat-value">{stats().notYet}</div>
-        </motion.div>
-        <motion.div
-          class="stat-card"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, delay: 0.17 }}
-          reducedMotion="user"
-        >
+        </FadeIn>
+        <FadeIn delay={0.17} class="stat-card">
           <div class="stat-label">
             <ClockIcon size={16} /> Terlambat
           </div>
           <div class="stat-value">{stats().late}</div>
-        </motion.div>
-        <motion.div
-          class="stat-card"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, delay: 0.22 }}
-          reducedMotion="user"
-        >
+        </FadeIn>
+        <FadeIn delay={0.22} class="stat-card">
           <div class="stat-label">
             <FileTextIcon size={16} /> Izin / Sakit
           </div>
           <div class="stat-value">{stats().leave}</div>
-        </motion.div>
-        <motion.div
-          class="stat-card"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, delay: 0.27 }}
-          reducedMotion="user"
-        >
+        </FadeIn>
+        <FadeIn delay={0.27} class="stat-card">
           <div class="stat-label">
             <CalendarIcon size={16} /> Alpha
           </div>
           <div class="stat-value">{stats().alpha}</div>
-        </motion.div>
+        </FadeIn>
       </div>
 
       <div class="two-col">
@@ -265,7 +229,7 @@ export default function Dashboard() {
         </section>
       </div>
 
-      {employeeDetailModal(detailOpen, setDetailOpen, detailEmployee)}
+      <EmployeeDetailModal open={detailOpen} setOpen={setDetailOpen} employee={detailEmployee} />
 
       <button
         type="button"

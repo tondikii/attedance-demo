@@ -1,11 +1,9 @@
 /**
  * Motion wrappers for the web dashboard (Fase 2A polish).
- * Uses @motionone/solid — lightweight, GPU-friendly animations.
- * All animations respect prefers-reduced-motion via MotionOne's
- * reducedMotion option.
+ * Lightweight CSS-transition based — no external animation dependency.
+ * All animations respect prefers-reduced-motion via CSS media query.
  */
 
-import { motion } from "@motionone/solid";
 import type { JSX } from "solid-js";
 
 interface FadeInProps {
@@ -19,16 +17,16 @@ interface FadeInProps {
 /** Fade + slight rise on mount (used for page sections/cards). */
 export function FadeIn(props: FadeInProps) {
   return (
-    <motion.div
-      class={props.class}
-      style={props.style}
-      initial={{ opacity: 0, y: props.y ?? 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.32, delay: props.delay ?? 0, easing: "ease-out" }}
-      reducedMotion="user"
+    <div
+      class={`motion-fade ${props.class ?? ""}`}
+      style={{
+        "--motion-delay": `${props.delay ?? 0}s`,
+        "--motion-y": `${props.y ?? 12}px`,
+        ...props.style,
+      }}
     >
       {props.children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -44,18 +42,15 @@ export function Stagger(props: StaggerProps) {
   return (
     <>
       {children.map((child, index) => (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: 0.26,
-            delay: (props.baseDelay ?? 0) + index * (props.step ?? 0.05),
-            easing: "ease-out",
+        <div
+          class="motion-fade"
+          style={{
+            "--motion-delay": `${(props.baseDelay ?? 0) + index * (props.step ?? 0.05)}s`,
+            "--motion-y": "10px",
           }}
-          reducedMotion="user"
         >
           {child}
-        </motion.div>
+        </div>
       ))}
     </>
   );
@@ -64,15 +59,14 @@ export function Stagger(props: StaggerProps) {
 /** Pop-in for modals/dialogs (scale + fade). */
 export function PopIn(props: FadeInProps) {
   return (
-    <motion.div
-      class={props.class}
-      style={props.style}
-      initial={{ opacity: 0, scale: 0.96, y: 8 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.22, easing: "ease-out" }}
-      reducedMotion="user"
+    <div
+      class={`motion-pop ${props.class ?? ""}`}
+      style={{
+        "--motion-delay": `${props.delay ?? 0}s`,
+        ...props.style,
+      }}
     >
       {props.children}
-    </motion.div>
+    </div>
   );
 }

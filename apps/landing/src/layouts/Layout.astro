@@ -1,0 +1,150 @@
+---
+/**
+ * Base layout for the Attedance landing page.
+ * Provides: SEO head (title/meta/OG/canonical), sticky nav, footer.
+ */
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  ogImage?: string;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage = "/og-default.svg",
+} = Astro.props;
+
+const SITE = "https://attedance.id";
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Canonical -->
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Attedance" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${SITE}${ogImage}`} />
+    <meta property="og:locale" content="id_ID" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${SITE}${ogImage}`} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Fonts: Plus Jakarta Sans (design system) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Global styles (reveal animations, tokens) -->
+    <link rel="stylesheet" href="/global.css" />
+
+    <!-- Schema.org SoftwareApplication -->
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: "Attedance",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Android, Web",
+      description,
+      offers: {
+        "@type": "Offer",
+        price: "99000",
+        priceCurrency: "IDR",
+      },
+    })} />
+  </head>
+  <body class="bg-background text-foreground font-sans antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-2 focus:left-2 focus:bg-primary focus:text-white focus:px-4 focus:py-2 focus:rounded"
+    >
+      Lewati ke konten
+    </a>
+
+    <!-- Sticky nav -->
+    <header class="sticky top-0 z-40 bg-background/90 backdrop-blur border-b border-border">
+      <nav class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Navigasi utama">
+        <a href="/" class="flex items-center gap-2 font-extrabold text-lg">
+          <span class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center text-sm font-extrabold">A</span>
+          <span>Attedance</span>
+        </a>
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="/#fitur" class="hover:text-primary transition-colors">Fitur</a>
+          <a href="/#cara-kerja" class="hover:text-primary transition-colors">Cara Kerja</a>
+          <a href="/#harga" class="hover:text-primary transition-colors">Harga</a>
+          <a href="/#faq" class="hover:text-primary transition-colors">FAQ</a>
+        </div>
+        <a
+          href="/register?ref=landing"
+          class="inline-flex items-center justify-center px-4 py-2 rounded-sm bg-primary text-white text-sm font-bold hover:bg-primary-hover transition-colors"
+        >
+          Coba Gratis 14 Hari
+        </a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-border bg-card">
+      <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-12 grid gap-8 md:grid-cols-4">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2 font-extrabold text-lg">
+            <span class="w-8 h-8 rounded-lg bg-primary text-white flex items-center justify-center text-sm font-extrabold">A</span>
+            <span>Attedance</span>
+          </div>
+          <p class="mt-3 text-sm text-muted-foreground max-w-sm">
+            Aplikasi absensi karyawan berbasis selfie + GPS + jam. Kelola kehadiran
+            dengan tertib, transparan, dan siap rekap.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold mb-3">Produk</h3>
+          <ul class="space-y-2 text-sm text-muted-foreground">
+            <li><a href="/#fitur" class="hover:text-primary transition-colors">Fitur</a></li>
+            <li><a href="/#harga" class="hover:text-primary transition-colors">Harga</a></li>
+            <li><a href="/#cara-kerja" class="hover:text-primary transition-colors">Cara Kerja</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold mb-3">Perusahaan</h3>
+          <ul class="space-y-2 text-sm text-muted-foreground">
+            <li><a href="/privacy" class="hover:text-primary transition-colors">Kebijakan Privasi</a></li>
+            <li><a href="/terms" class="hover:text-primary transition-colors">Syarat & Ketentuan</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-border">
+        <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-4 text-xs text-muted-foreground">
+          © {new Date().getFullYear()} Attedance. Semua hak dilindungi.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

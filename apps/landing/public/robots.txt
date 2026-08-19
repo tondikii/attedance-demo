@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://attedance.id/sitemap-index.xml

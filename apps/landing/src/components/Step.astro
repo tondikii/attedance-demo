@@ -1,0 +1,21 @@
+---
+/**
+ * How-it-works step card (3-step section).
+ */
+
+interface Props {
+  number: string;
+  title: string;
+  body: string;
+}
+
+const { number, title, body } = Astro.props;
+---
+
+<div class="relative rounded-lg border border-border bg-background p-6 text-center">
+  <span class="mx-auto flex w-12 h-12 rounded-full bg-primary text-white items-center justify-center text-xl font-extrabold">
+    {number}
+  </span>
+  <h3 class="mt-4 font-bold text-lg">{title}</h3>
+  <p class="mt-2 text-sm text-muted-foreground leading-relaxed">{body}</p>
+</div>

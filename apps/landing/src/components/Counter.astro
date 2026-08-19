@@ -1,0 +1,46 @@
+---
+/**
+ * Animated counter (Fase 2C polish) — vanilla, no React.
+ * Counts up from 0 to `value` when scrolled into view.
+ * Respects prefers-reduced-motion (renders final value, no animation).
+ */
+
+interface Props {
+  value: string;
+  className?: string;
+}
+
+const { value, className = "" } = Astro.props;
+---
+
+<span class={`counter ${className}`} data-counter={value}>{value}</span>
+
+<script>
+  // Count-up animation triggered by IntersectionObserver (once).
+  const els = document.querySelectorAll("[data-counter]");
+  const supported = "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (supported) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          const target = parseFloat(el.dataset.counter || "0");
+          const duration = 1200;
+          const start = performance.now();
+          const tick = (now: number) => {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+            el.textContent = String(Math.round(target * eased));
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          io.unobserve(el);
+        }
+      },
+      { threshold: 0.5 }
+    );
+    els.forEach((el) => io.observe(el));
+  }
+  // Else: keep static values (reduced motion / no IO).
+</script>

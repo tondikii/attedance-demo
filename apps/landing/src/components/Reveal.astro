@@ -1,0 +1,45 @@
+---
+/**
+ * Scroll-reveal wrapper (Fase 2C polish) — vanilla, no React.
+ * Fades + slides content in when it enters the viewport.
+ * Respects prefers-reduced-motion (CSS media query, no JS animation).
+ * Hydrates a tiny IntersectionObserver script (client:load).
+ */
+
+interface Props {
+  delay?: number;
+  y?: number;
+  className?: string;
+}
+
+const { delay = 0, y = 24, className = "" } = Astro.props;
+const style = `--reveal-delay: ${delay}s; --reveal-y: ${y}px;`;
+---
+
+<div class={`reveal ${className}`} style={style} data-reveal>
+  <slot />
+</div>
+
+<script>
+  // Vanilla scroll-reveal: adds .is-visible when in viewport (once).
+  // CSS transition in global styles handles the animation; reduced-motion
+  // users get content visible immediately via CSS media query.
+  const els = document.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+  } else {
+    // No IO or reduced motion: show everything immediately.
+    els.forEach((el) => el.classList.add("is-visible"));
+  }
+</script>

@@ -1,0 +1,63 @@
+---
+/**
+ * Privacy policy page (Fase 2C.3) — placeholder copy for MVP.
+ */
+
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Kebijakan Privasi — Attedance"
+  description="Kebijakan privasi Attedance: bagaimana kami mengelola data perusahaan, karyawan, dan kehadiran Anda."
+  canonical="https://attedance.id/privacy"
+>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+    <h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight">Kebijakan Privasi</h1>
+    <p class="mt-2 text-sm text-muted-foreground">Terakhir diperbarui: {new Date().toLocaleDateString("id-ID", { year: "numeric", month: "long", day: "numeric" })}</p>
+
+    <div class="mt-10 space-y-8 text-sm leading-relaxed text-muted-foreground">
+      <section>
+        <h2 class="text-lg font-bold text-foreground mb-2">1. Data yang Kami Kumpulkan</h2>
+        <p>
+          Attedance mengumpulkan data yang Anda berikan saat mendaftar dan menggunakan layanan:
+          nama perusahaan, alamat, email, data karyawan (nama, email), data kehadiran
+          (foto selfie, lokasi GPS, waktu clock-in/out), serta pengajuan izin dan koreksi.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-foreground mb-2">2. Penggunaan Data</h2>
+        <p>
+          Data digunakan untuk: memproses absensi dan validasi lokasi, menghasilkan rekap
+          kehadiran, mengirim notifikasi dan pengingat, memproses pengajuan izin/koreksi,
+          serta mengelola langganan Anda. Kami tidak menjual data Anda kepada pihak ketiga.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-foreground mb-2">3. Penyimpanan & Keamanan</h2>
+        <p>
+          Foto selfie dan lampiran disimpan di penyimpanan cloud terenkripsi (R2/S3) dengan
+          akses terbatas. Retensi foto selfie selama 1 tahun dan lampiran selama 2 tahun,
+          kecuali diminta penghapusan. Password di-hash dengan algoritma aman (argon2).
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-foreground mb-2">4. Hak Anda</h2>
+        <p>
+          Anda berhak mengakses, memperbaiki, atau meminta penghapusan data pribadi Anda.
+          Untuk permintaan penghapusan data perusahaan, hubungi kami melalui email support.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-foreground mb-2">5. Kontak</h2>
+        <p>
+          Jika ada pertanyaan tentang kebijakan privasi ini, hubungi kami di
+          <a href="mailto:privacy@attedance.id" class="text-primary font-semibold hover:underline"> privacy@attedance.id</a>.
+        </p>
+      </section>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,73 @@
+---
+/**
+ * Terms of service page (Fase 2C.3) — placeholder copy for MVP.
+ */
+
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Syarat & Ketentuan — Attedance"
+  description="Syarat dan ketentuan penggunaan layanan Attedance untuk perusahaan dan karyawan."
+  canonical="https://attedance.id/terms"
+>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+    <h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight">Syarat & Ketentuan</h1>
+    <p class="mt-2 text-sm text-muted-foreground">Terakhir diperbarui: {new Date().toLocaleDateString("id-ID", { year: "numeric", month: "long", day: "numeric" })}</p>
+
+    <div class="mt-10 space-y-8 text-sm leading-relaxed text-muted-foreground">
+      <section>
+        <h2 class="text-lg font-bold text-foreground mb-2">1. Layanan</h2>
+        <p>
+          Attedance menyediakan layanan absensi karyawan berbasis web dan aplikasi mobile
+          Android, termasuk pencatatan kehadiran (selfie + GPS + jam), pengelolaan izin dan
+          koreksi, rekap kehadiran, serta ekspor laporan.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-foreground mb-2">2. Akun & Tanggung Jawab</h2>
+        <p>
+          Anda bertanggung jawab menjaga kerahasiaan kredensial akun dan semua aktivitas
+          yang terjadi pada akun Anda. Satu email hanya dapat digunakan untuk satu akun.
+          Karyawan dengan status pending atau nonaktif tidak dapat melakukan absensi.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-foreground mb-2">3. Trial & Langganan</h2>
+        <p>
+          Trial 14 hari berlaku sejak pendaftaran dan mencakup semua fitur tanpa batas
+          jumlah karyawan. Setelah trial berakhir, layanan operasional membutuhkan
+          langganan aktif sesuai paket yang dipilih. Harga dan paket dapat berubah dengan
+          pemberitahuan sebelumnya.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-foreground mb-2">4. Penggunaan yang Wajar</h2>
+        <p>
+          Dilarang menggunakan layanan untuk aktivitas ilegal, memanipulasi data kehadiran,
+          atau mengganggu operasional layanan. Attedance berhak menangguhkan akun yang
+          melanggar ketentuan ini.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-foreground mb-2">5. Batasan Tanggung Jawab</h2>
+        <p>
+          Layanan disediakan "sebagaimana adanya". Attedance tidak bertanggung jawab atas
+          kerugian tidak langsung yang timbul dari penggunaan layanan, termasuk keputusan
+          yang diambil berdasarkan data rekap kehadiran.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-foreground mb-2">6. Kontak</h2>
+        <p>
+          Pertanyaan tentang syarat & ketentuan: <a href="mailto:support@attedance.id" class="text-primary font-semibold hover:underline">support@attedance.id</a>.
+        </p>
+      </section>
+    </div>
+  </div>
+</Layout>

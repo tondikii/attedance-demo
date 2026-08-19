@@ -1,15 +1,294 @@
 ---
+/**
+ * Landing page `/` (Fase 2C.2).
+ * Sections: Hero > Trust strip > Features > How it works (3 steps) >
+ * Pricing (from @attedance/shared/pricing.ts) > FAQ > Final CTA.
+ */
+
+import Layout from "../layouts/Layout.astro";
+import Feature from "../components/Feature.astro";
+import Step from "../components/Step.astro";
+import Faq from "../components/Faq.astro";
+import Reveal from "../components/Reveal.astro";
+import Counter from "../components/Counter.astro";
+import { PRICING_PLANS } from "@attedance/shared";
+
+const plans = PRICING_PLANS;
 ---
 
-<html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Attedance — Absensi karyawan simpel</title>
-    <meta name="description" content="Kelola kehadiran karyawan dengan selfie + GPS + jam. Coba gratis 14 hari." />
-  </head>
-  <body>
-    <h1>Attedance — scaffold OK</h1>
-    <a href="/register">Coba Gratis 14 Hari</a>
-  </body>
-</html>
+<Layout
+  title="Attedance — Aplikasi Absensi Karyawan Selfie + GPS"
+  description="Kelola kehadiran karyawan dengan absensi selfie + GPS + jam. Gratis 14 hari, rekap otomatis, ekspor CSV/Excel. Coba sekarang."
+  canonical="https://attedance.id/"
+>
+  <!-- ============================== HERO ============================== -->
+  <section class="overflow-hidden">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-16 lg:pt-24 lg:pb-20 text-center">
+      <Reveal delay={0} y={16}>
+        <p class="inline-flex items-center gap-2 rounded-full bg-primary-soft px-4 py-1.5 text-sm font-semibold text-primary-hover">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          Absensi karyawan jadi mudah & terpercaya
+        </p>
+      </Reveal>
+      <Reveal delay={0.1} y={20}>
+        <h1 class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+          Absensi Selfie + GPS,
+          <br class="hidden sm:block" />
+          <span class="text-primary">Rekap Otomatis</span> Tanpa Ribet
+        </h1>
+      </Reveal>
+      <Reveal delay={0.2} y={20}>
+        <p class="mt-6 max-w-2xl mx-auto text-lg text-muted-foreground leading-relaxed">
+          Attedance membantu perusahaan mencatat kehadiran karyawan dengan bukti foto,
+          lokasi, dan waktu — plus rekap harian & bulanan yang siap ekspor untuk payroll.
+        </p>
+      </Reveal>
+      <Reveal delay={0.3} y={20}>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="/register?ref=landing"
+            class="inline-flex items-center justify-center px-8 py-4 rounded-sm bg-primary text-white font-bold text-lg hover:bg-primary-hover transition-colors shadow-md w-full sm:w-auto"
+          >
+            Coba Gratis 14 Hari
+          </a>
+          <a
+            href="/#cara-kerja"
+            class="inline-flex items-center justify-center px-8 py-4 rounded-sm border-2 border-primary text-primary font-bold text-lg hover:bg-primary-soft transition-colors w-full sm:w-auto"
+          >
+            Lihat Cara Kerja
+          </a>
+        </div>
+      </Reveal>
+      <Reveal delay={0.4} y={12}>
+        <p class="mt-4 text-sm text-muted-foreground">Tanpa kartu kredit · Setup dalam 5 menit</p>
+      </Reveal>
+    </div>
+
+    <!-- Product mockup -->
+    <Reveal delay={0.15} y={32}>
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <div class="rounded-lg border border-border bg-card shadow-lg p-6 lg:p-10">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-sm font-bold text-muted-foreground">Dashboard Hari Ini</span>
+              <span class="text-xs font-semibold text-primary-hover bg-primary-soft px-2.5 py-1 rounded-full">Trial: sisa 12 hari</span>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="rounded-sm bg-background p-3 text-center">
+                <p class="text-2xl font-extrabold text-primary">24</p>
+                <p class="text-xs text-muted-foreground">Sudah absen</p>
+              </div>
+              <div class="rounded-sm bg-background p-3 text-center">
+                <p class="text-2xl font-extrabold text-orange-500">3</p>
+                <p class="text-xs text-muted-foreground">Terlambat</p>
+              </div>
+              <div class="rounded-sm bg-background p-3 text-center">
+                <p class="text-2xl font-extrabold text-destructive">2</p>
+                <p class="text-xs text-muted-foreground">Alpha</p>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-sm border border-border bg-background p-4">
+            <div class="flex items-center gap-3 py-2 border-b border-border">
+              <span class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs font-bold">AR</span>
+              <div class="flex-1">
+                <p class="text-sm font-bold">Andi Pratama</p>
+                <p class="text-xs text-muted-foreground">Clock-in 08:52 · Tepat waktu</p>
+              </div>
+              <span class="text-xs font-bold text-green-700 bg-green-100 px-2 py-1 rounded-full">✓</span>
+            </div>
+            <div class="flex items-center gap-3 py-2 border-b border-border">
+              <span class="w-8 h-8 rounded-full bg-orange-300 text-white flex items-center justify-center text-xs font-bold">SD</span>
+              <div class="flex-1">
+                <p class="text-sm font-bold">Siti Dewi</p>
+                <p class="text-xs text-muted-foreground">Clock-in 09:16 · Terlambat 1 mnt</p>
+              </div>
+              <span class="text-xs font-bold text-orange-700 bg-orange-100 px-2 py-1 rounded-full">!</span>
+            </div>
+            <div class="flex items-center gap-3 py-2">
+              <span class="w-8 h-8 rounded-full bg-slate-300 text-white flex items-center justify-center text-xs font-bold">BN</span>
+              <div class="flex-1">
+                <p class="text-sm font-bold">Budi Nugroho</p>
+                <p class="text-xs text-muted-foreground">Belum absen</p>
+              </div>
+              <span class="text-xs font-bold text-slate-600 bg-slate-200 px-2 py-1 rounded-full">–</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </Reveal>
+  </section>
+
+  <!-- ========================== TRUST STRIP ========================== -->
+  <section class="border-y border-border bg-card">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <Reveal delay={0} y={12}>
+        <div>
+          <p class="text-2xl font-extrabold text-primary"><Counter value="14" /> hari</p>
+          <p class="text-sm text-muted-foreground">Trial gratis full fitur</p>
+        </div>
+      </Reveal>
+      <Reveal delay={0.08} y={12}>
+        <div>
+          <p class="text-2xl font-extrabold text-primary">≤<Counter value="50" /> m</p>
+          <p class="text-sm text-muted-foreground">Akurasi validasi lokasi</p>
+        </div>
+      </Reveal>
+      <Reveal delay={0.16} y={12}>
+        <div>
+          <p class="text-2xl font-extrabold text-primary"><Counter value="3" /> langkah</p>
+          <p class="text-sm text-muted-foreground">Setup perusahaan</p>
+        </div>
+      </Reveal>
+      <Reveal delay={0.24} y={12}>
+        <div>
+          <p class="text-2xl font-extrabold text-primary"><Counter value="1" /> klik</p>
+          <p class="text-sm text-muted-foreground">Ekspor rekap payroll</p>
+        </div>
+      </Reveal>
+    </div>
+  </section>
+
+  <!-- ============================ FEATURES ============================ -->
+  <section id="fitur" class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+    <Reveal>
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-3xl lg:text-4xl font-extrabold tracking-tight">Semua yang Anda Butuhkan untuk Kelola Kehadiran</h2>
+        <p class="mt-4 text-lg text-muted-foreground">
+          Dari absensi harian sampai rekap bulanan — satu aplikasi untuk HR dan karyawan.
+        </p>
+      </div>
+    </Reveal>
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <Reveal delay={0}><Feature title="Absensi Selfie + GPS" body="Karyawan clock-in/out dengan foto selfie, lokasi GPS, dan jam server. Anti-titip absen." icon="camera" /></Reveal>
+      <Reveal delay={0.05}><Feature title="Validasi Radius Kantor" body="Absen hanya bisa dilakukan di dalam radius kantor (50–500 m) dengan akurasi GPS terverifikasi." icon="location" /></Reveal>
+      <Reveal delay={0.1}><Feature title="Aturan Terlambat Otomatis" body="Grace period & status tepat waktu/terlambat/alpha dihitung otomatis sesuai jadwal perusahaan." icon="clock" /></Reveal>
+      <Reveal delay={0.15}><Feature title="Izin & Koreksi" body="Karyawan bisa ajukan izin/sakit atau koreksi kehadiran; admin approve/reject dengan catatan." icon="document" /></Reveal>
+      <Reveal delay={0.2}><Feature title="Rekap Harian & Bulanan" body="Ringkasan kehadiran per karyawan lengkap dengan filter tanggal, status, dan pencarian." icon="chart" /></Reveal>
+      <Reveal delay={0.25}><Feature title="Ekspor CSV / Excel" body="Unduh rekap untuk payroll dalam format CSV atau Excel dengan kolom yang jelas." icon="download" /></Reveal>
+      <Reveal delay={0.3}><Feature title="Pengingat & Notifikasi" body="Pengingat clock-in/out dan notifikasi hasil pengajuan — untuk karyawan dan admin." icon="bell" /></Reveal>
+      <Reveal delay={0.35}><Feature title="Undang Karyawan Mudah" body="Undang via email, karyawan terima undangan & aktifkan akun dalam hitungan menit." icon="users" /></Reveal>
+      <Reveal delay={0.4}><Feature title="Trial 14 Hari Full Fitur" body="Coba semua fitur tanpa batas karyawan. Tanpa kartu kredit, tanpa komitmen." icon="gift" /></Reveal>
+    </div>
+  </section>
+
+  <!-- =========================== HOW IT WORKS ========================== -->
+  <section id="cara-kerja" class="bg-card border-y border-border">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+      <Reveal>
+        <div class="text-center max-w-2xl mx-auto">
+          <h2 class="text-3xl lg:text-4xl font-extrabold tracking-tight">Mulai dalam 3 Langkah</h2>
+          <p class="mt-4 text-lg text-muted-foreground">Dari pendaftaran sampai karyawan absen pertama — cepat dan simpel.</p>
+        </div>
+      </Reveal>
+      <div class="mt-12 grid md:grid-cols-3 gap-8">
+        <Reveal delay={0}><Step number="1" title="Daftar Perusahaan" body="Buat akun perusahaan dengan email. Trial 14 hari langsung aktif." /></Reveal>
+        <Reveal delay={0.12}><Step number="2" title="Atur Lokasi & Undang Karyawan" body="Set titik lokasi kantor + radius, atur jadwal, lalu undang karyawan via email." /></Reveal>
+        <Reveal delay={0.24}><Step number="3" title="Karyawan Absen & Anda Rekap" body="Karyawan clock-in/out dengan selfie + GPS. Pantau & ekspor rekap kapan saja." /></Reveal>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= PRICING ============================= -->
+  <section id="harga" class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+    <Reveal>
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-3xl lg:text-4xl font-extrabold tracking-tight">Harga Sederhana, Sesuai Skala Tim</h2>
+        <p class="mt-4 text-lg text-muted-foreground">
+          Mulai dengan trial 14 hari gratis. Pilih paket saat trial berakhir — tanpa biaya tersembunyi.
+        </p>
+      </div>
+    </Reveal>
+    <div class="mt-12 grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      {
+        plans.map((plan, index) => (
+          <Reveal delay={index * 0.1}>
+          <div
+            class:list={[
+              "relative flex flex-col rounded-lg border p-6",
+              plan.id === "growth" ? "border-primary shadow-lg bg-card" : "border-border bg-card",
+            ]}
+          >
+            {plan.id === "growth" && (
+              <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">
+                Paling Populer
+              </span>
+            )}
+            <h3 class="text-lg font-extrabold">{plan.name}</h3>
+            <p class="mt-2 text-2xl font-extrabold">{plan.priceLabel}</p>
+            <ul class="mt-4 space-y-2 text-sm text-muted-foreground flex-1">
+              {plan.features.map((feature) => (
+                <li class="flex items-start gap-2">
+                  <svg class="w-4 h-4 text-primary mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={`/register?ref=landing&plan=${plan.id}`}
+              class:list={[
+                "mt-6 inline-flex items-center justify-center px-4 py-3 rounded-sm font-bold transition-colors",
+                plan.id === "growth"
+                  ? "bg-primary text-white hover:bg-primary-hover"
+                  : "border-2 border-primary text-primary hover:bg-primary-soft",
+              ]}
+            >
+              {plan.cta}
+            </a>
+          </div>
+          </Reveal>
+        ))
+      }
+    </div>
+    <p class="mt-8 text-center text-sm text-muted-foreground">
+      Semua paket termasuk trial 14 hari. Harga per bulan, batalkan kapan saja.
+    </p>
+  </section>
+
+  <!-- =============================== FAQ =============================== -->
+  <section id="faq" class="bg-card border-y border-border">
+    <div class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+      <Reveal>
+        <div class="text-center max-w-2xl mx-auto">
+          <h2 class="text-3xl lg:text-4xl font-extrabold tracking-tight">Pertanyaan yang Sering Diajukan</h2>
+          <p class="mt-4 text-lg text-muted-foreground">Masih ragu? Semoga ini membantu.</p>
+        </div>
+      </Reveal>
+      <div class="mt-12 max-w-3xl mx-auto space-y-4">
+        <Reveal delay={0}><Faq q="Bagaimana cara absensi bekerja?" a="Karyawan membuka aplikasi mobile, mengambil selfie, dan sistem memverifikasi lokasi GPS serta jam server. Jika dalam radius kantor dan akurasi GPS baik, absensi tercatat otomatis dengan status tepat waktu atau terlambat." /></Reveal>
+        <Reveal delay={0.05}><Faq q="Apakah perlu kartu kredit untuk trial?" a="Tidak. Trial 14 hari gratis sepenuhnya, tanpa kartu kredit, dan semua fitur terbuka tanpa batas jumlah karyawan." /></Reveal>
+        <Reveal delay={0.1}><Faq q="Bagaimana jika karyawan lupa absen atau GPS gagal?" a="Karyawan bisa mengajukan koreksi kehadiran dengan alasan (lupa absen, GPS gagal, salah jam) beserta bukti. Admin menyetujui/menolak, dan data kehadiran diperbarui dengan jejak audit." /></Reveal>
+        <Reveal delay={0.15}><Faq q="Bisakah saya ekspor rekap untuk payroll?" a="Ya. Rekap harian & bulanan bisa diekspor ke CSV atau Excel dengan kolom tanggal, nama, jam masuk/keluar, dan status — siap diolah untuk payroll." /></Reveal>
+        <Reveal delay={0.2}><Faq q="Apakah ada batas jumlah karyawan di MVP?" a="Selama trial tidak ada batas. Setelah berlangganan, batas mengikuti paket: Starter 25 karyawan, Growth 100, dan Scale tanpa batas." /></Reveal>
+        <Reveal delay={0.25}><Faq q="Perangkat apa yang dibutuhkan karyawan?" a="Smartphone Android dengan GPS dan kamera. Aplikasi mobile ringan dan mudah digunakan, dirancang agar nyaman untuk semua kalangan." /></Reveal>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FINAL CTA ============================ -->
+  <section class="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24 text-center">
+    <Reveal y={28}>
+      <div class="rounded-lg bg-primary px-6 py-14 lg:py-16 shadow-lg">
+        <h2 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+          Siap Kelola Kehadiran Tim dengan Tertib?
+        </h2>
+        <p class="mt-4 text-lg text-white/90 max-w-xl mx-auto">
+          Daftar sekarang, undang karyawan, dan lihat rekap pertama Anda hari ini juga.
+        </p>
+        <a
+          href="/register?ref=landing"
+          class="mt-8 inline-flex items-center justify-center px-8 py-4 rounded-sm bg-white text-primary font-bold text-lg hover:bg-primary-soft transition-colors shadow-md"
+        >
+          Mulai Gratis 14 Hari
+        </a>
+        <p class="mt-3 text-sm text-white/80">Tanpa kartu kredit · Setup 5 menit</p>
+      </div>
+    </Reveal>
+  </section>
+</Layout>

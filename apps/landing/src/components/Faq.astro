@@ -1,0 +1,17 @@
+---
+/**
+ * FAQ item (static, not accordion — content-first for SEO/Lighthouse).
+ */
+
+interface Props {
+  q: string;
+  a: string;
+}
+
+const { q, a } = Astro.props;
+---
+
+<div class="rounded-lg border border-border bg-background p-6">
+  <h3 class="font-bold text-lg">{q}</h3>
+  <p class="mt-2 text-sm text-muted-foreground leading-relaxed">{a}</p>
+</div>

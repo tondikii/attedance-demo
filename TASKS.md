@@ -65,13 +65,13 @@
 
 ### Fase 2C: Landing (Astro) — Mock/Static
 
-- [ ] 2C.1 Setup `uipro` untuk landing, Tailwind token
-- [ ] 2C.2 Halaman `/`: hero, fitur (F-01..F-15 ringkas), cara kerja 3 langkah, harga dari `shared/pricing.ts`, FAQ, CTA `Coba Gratis 14 Hari` → `/register`
-- [ ] 2C.3 Halaman `/privacy`, `/terms` (placeholder copy)
-- [ ] 2C.4 SEO: title/meta/OG per halaman, H1 tunggal, alt, sitemap.xml, robots.txt, schema.org SoftwareApplication, canonical, image optimization
-- [ ] 2C.5 Verifikasi: Lighthouse SEO & Performance ≥90 mock, link CTA benar
+- [x] 2C.1 Setup `uipro` untuk landing, Tailwind token
+- [x] 2C.2 Halaman `/`: hero, fitur (F-01..F-15 ringkas), cara kerja 3 langkah, harga dari `shared/pricing.ts`, FAQ, CTA `Coba Gratis 14 Hari` → `/register`
+- [x] 2C.3 Halaman `/privacy`, `/terms` (placeholder copy)
+- [x] 2C.4 SEO: title/meta/OG per halaman, H1 tunggal, alt, sitemap.xml, robots.txt, schema.org SoftwareApplication, canonical, image optimization
+- [x] 2C.5 Verifikasi: Lighthouse SEO & Performance ≥90 mock, link CTA benar
 
-> **STOP — review checkpoint Fase 2C** — demo `apps/landing` build + Lighthouse.
+> **STOP — review checkpoint Fase 2C** — demo `apps/landing` build + Lighthouse (Performance 94, SEO 100, A11y 95, BP 100).
 
 > **STOP — review checkpoint Fase 2 (gabungan)** — semua UI mock selesai, belum ada wiring API. Jangan masuk Fase 3 sebelum approve.
 

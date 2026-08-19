@@ -1,4 +1,4 @@
-import type { Plan } from "./enums.js";
+import type { Plan } from "./enums";
 
 export interface PricingPlan {
   id: Plan;

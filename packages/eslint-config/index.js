@@ -1,7 +1,7 @@
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist/**", ".astro/**", "build/**", ".turbo/**", "node_modules/**"] },
+  { ignores: ["dist/**", ".astro/**", "build/**", ".turbo/**", "node_modules/**", "**/eslint.config.*", "**/metro.config.js"] },
   ...tseslint.configs.recommended,
   {
     rules: {

@@ -33,33 +33,33 @@
 
 ### Fase 2A: Web Dashboard (SolidJS) — Mock
 
-- [ ] 2A.1 Setup `uipro` di web: jalankan `uipro init --ai universal` untuk web (jika belum), terapkan design token
-- [ ] 2A.2 Auth mock: `/login`, `/register` (company), `/forgot-password` — form + validasi + dummy submit
-- [ ] 2A.3 Layout dashboard: sidebar, header, banner trial `Sisa X hari`, guard mock
-- [ ] 2A.4 Dashboard ringkas (F-12): kartu total/sudah/belum/terlambat/izin/alpha + list belum absen & terlambat (mock)
-- [ ] 2A.5 Company settings (F-01..F-03): form profil perusahaan, peta Leaflet pin + radius slider 50-500m, jadwal in/out + grace (mock)
-- [ ] 2A.6 Employees (F-04): tabel, invite modal (nama+email), badge pending/aktif/nonaktif, search, nonaktifkan (mock)
-- [ ] 2A.7 Attendance — Daily (F-11): tabel per tanggal, filter tanggal/status/search, badge on_time/late/alpha/leave/sick/corrected (mock)
-- [ ] 2A.8 Attendance — Monthly (F-11): ringkasan per karyawan, agregat konsisten dengan daily mock, filter bulan
-- [ ] 2A.9 Ekspor mock: tombol CSV/XLSX → download dummy file dengan header benar
-- [ ] 2A.10 Leaves & Corrections (F-09..F-10): list pending/approved/rejected, detail + approve/reject + catatan (mock)
-- [ ] 2A.11 Billing (F-13): paket Starter/Growth/Scale dari `shared/pricing.ts`, status trial, CTA checkout (mock), block overlay jika expired mock
-- [ ] 2A.12 Notifikasi in-app mock: bell + badge unread, dropdown, polling 30s mock
-- [ ] 2A.13 Empty & error states untuk semua halaman + responsive
+- [x] 2A.1 Setup `uipro` di web: jalankan `uipro init --ai universal` untuk web (jika belum), terapkan design token
+- [x] 2A.2 Auth mock: `/login`, `/register` (company), `/forgot-password` — form + validasi + dummy submit
+- [x] 2A.3 Layout dashboard: sidebar, header, banner trial `Sisa X hari`, guard mock
+- [x] 2A.4 Dashboard ringkas (F-12): kartu total/sudah/belum/terlambat/izin/alpha + list belum absen & terlambat (mock)
+- [x] 2A.5 Company settings (F-01..F-03): form profil perusahaan, peta Leaflet pin + radius slider 50-500m, jadwal in/out + grace (mock)
+- [x] 2A.6 Employees (F-04): tabel, invite modal (nama+email), badge pending/aktif/nonaktif, search, nonaktifkan (mock)
+- [x] 2A.7 Attendance — Daily (F-11): tabel per tanggal, filter tanggal/status/search, badge on_time/late/alpha/leave/sick/corrected (mock)
+- [x] 2A.8 Attendance — Monthly (F-11): ringkasan per karyawan, agregat konsisten dengan daily mock, filter bulan
+- [x] 2A.9 Ekspor mock: tombol CSV/XLSX → download dummy file dengan header benar
+- [x] 2A.10 Leaves & Corrections (F-09..F-10): list pending/approved/rejected, detail + approve/reject + catatan (mock)
+- [x] 2A.11 Billing (F-13): paket Starter/Growth/Scale dari `shared/pricing.ts`, status trial, CTA checkout (mock), block overlay jika expired mock
+- [x] 2A.12 Notifikasi in-app mock: bell + badge unread, dropdown, polling 30s mock
+- [x] 2A.13 Empty & error states untuk semua halaman + responsive
 
 > **STOP — review checkpoint Fase 2A** — demo web mock click-through.
 
 ### Fase 2B: Mobile (Expo Android) — Mock
 
-- [ ] 2B.1 Setup `uipro` untuk mobile (design token yang konsisten dengan web)
-- [ ] 2B.2 Auth mock: Login, Accept Invite (token), Forgot Password — SecureStore mock
-- [ ] 2B.3 Home: kartu status hari ini, tombol Clock In/Out, state tepat waktu/terlambat/alpha (mock), permission prompt kamera & lokasi
-- [ ] 2B.4 Clock flow mock: selfie preview, GPS lat/lng/accuracy, mock success/error (di luar radius, accuracy jelek, mock location)
-- [ ] 2B.5 History: list riwayat pribadi, filter tanggal, thumbnail selfie (mock)
-- [ ] 2B.6 Leave form: rentang tanggal, jenis, alasan, lampiran picker (mock) + list status
-- [ ] 2B.7 Correction form: pilih tanggal, kind, alasan, bukti picker (mock) + list status
-- [ ] 2B.8 Profile & Notifications: profil, jadwal read-only, inbox notifikasi mock
-- [ ] 2B.9 Offline antre mock: AsyncStorage queue + retry indicator (UI only)
+- [x] 2B.1 Setup `uipro` untuk mobile (design token yang konsisten dengan web)
+- [x] 2B.2 Auth mock: Login, Accept Invite (token), Forgot Password — SecureStore mock
+- [x] 2B.3 Home: kartu status hari ini, tombol Clock In/Out, state tepat waktu/terlambat/alpha (mock), permission prompt kamera & lokasi
+- [x] 2B.4 Clock flow mock: selfie preview, GPS lat/lng/accuracy, mock success/error (di luar radius, accuracy jelek, mock location)
+- [x] 2B.5 History: list riwayat pribadi, filter tanggal, thumbnail selfie (mock)
+- [x] 2B.6 Leave form: rentang tanggal, jenis, alasan, lampiran picker (mock) + list status
+- [x] 2B.7 Correction form: pilih tanggal, kind, alasan, bukti picker (mock) + list status
+- [x] 2B.8 Profile & Notifications: profil, jadwal read-only, inbox notifikasi mock
+- [x] 2B.9 Offline antre mock: AsyncStorage queue + retry indicator (UI only)
 
 > **STOP — review checkpoint Fase 2B** — demo Expo Go / emulator click-through.
 

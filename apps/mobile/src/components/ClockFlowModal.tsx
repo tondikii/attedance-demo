@@ -1,14 +1,16 @@
 /**
- * Clock flow mock (2B.4 redesign). Simulates selfie + GPS capture and the
+ * Clock flow mock (2B.4 — polish). Simulates selfie + GPS capture and the
  * validation errors the real API will return (outside radius, bad accuracy,
- * mock location). Clean step indicator, proper buttons, no emoji icons.
+ * mock location). Clean step indicator, contextual details, natural copy.
  */
 
 import { useState } from "react";
 import { Modal, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Button } from "./ui";
-import { colors, font, radius, spacing } from "../theme";
+import { colors, font, radius, shadow, spacing } from "../theme";
+import { mockCompany } from "../mock/data";
+import { formatTime } from "../lib/date";
 
 export type ClockError = "outside_radius" | "bad_accuracy" | "mock_location" | "no_selfie" | null;
 
@@ -74,7 +76,7 @@ export function ClockFlowModal({
   const errorTitle = (): string => {
     switch (error) {
       case "outside_radius":
-        return "Di luar jangkauan kantor";
+        return "Di luar area kantor";
       case "bad_accuracy":
         return "Akurasi GPS rendah";
       case "mock_location":
@@ -89,15 +91,15 @@ export function ClockFlowModal({
   const errorMessage = (): string => {
     switch (error) {
       case "outside_radius":
-        return "Anda berada di luar area kantor. Mendekatlah ke area kantor lalu coba lagi.";
+        return `Anda berada ${240} m dari kantor, sedangkan radius yang diizinkan ${mockCompany.radiusM} m. Mendekatlah ke area kantor lalu coba lagi.`;
       case "bad_accuracy":
-        return "Akurasi GPS di bawah standar. Aktifkan GPS akurasi tinggi lalu coba lagi.";
+        return "Akurasi GPS di atas 50 m sehingga lokasi tidak bisa diverifikasi. Aktifkan GPS akurasi tinggi lalu coba lagi.";
       case "mock_location":
-        return "Aplikasi lokasi palsu terdeteksi. Nonaktifkan lalu coba lagi.";
+        return "Aplikasi lokasi palsu terdeteksi di perangkat Anda. Nonaktifkan aplikasi tersebut lalu coba lagi.";
       case "no_selfie":
         return "Foto selfie gagal diambil. Izinkan akses kamera lalu coba lagi.";
       default:
-        return "Terjadi kesalahan. Coba lagi.";
+        return "Terjadi kesalahan. Silakan coba lagi.";
     }
   };
 
@@ -129,10 +131,10 @@ export function ClockFlowModal({
           {step === "selfie" && (
             <>
               <Text style={styles.title}>Ambil Selfie</Text>
-              <Text style={styles.subtitle}>Foto wajah wajib untuk verifikasi {isIn ? "absensi masuk" : "absensi pulang"}</Text>
+              <Text style={styles.subtitle}>Foto wajah digunakan untuk verifikasi {isIn ? "absen masuk" : "absen pulang"} Anda</Text>
               <View style={styles.selfieBox}>
                 <Ionicons name="camera" size={56} color={colors.mutedForeground} />
-                <Text style={styles.selfieHint}>Pastikan wajah terlihat jelas</Text>
+                <Text style={styles.selfieHint}>Pastikan wajah terlihat jelas dan cahaya cukup</Text>
               </View>
               <Button title="Ambil Foto" icon="camera-outline" onPress={next} />
             </>
@@ -144,8 +146,10 @@ export function ClockFlowModal({
               <Text style={styles.subtitle}>Memastikan Anda berada di area kantor</Text>
               <View style={styles.gpsBox}>
                 <Ionicons name="navigate" size={40} color={colors.primary} />
-                <Text style={styles.coords}>Lat -6.2088 · Lng 106.8456</Text>
-                <Text style={styles.accuracy}>Akurasi ±12 m · Radius {150} m</Text>
+                <Text style={styles.distance}>±120 m dari kantor</Text>
+                <Text style={styles.accuracy}>
+                  Akurasi ±12 m · Radius {mockCompany.radiusM} m · Jam {formatTime(new Date())}
+                </Text>
               </View>
               <Button title="Validasi Lokasi" icon="location-outline" onPress={next} />
             </>
@@ -171,7 +175,9 @@ export function ClockFlowModal({
                 {isIn ? "Absen Masuk Berhasil" : "Absen Pulang Berhasil"}
               </Text>
               <Text style={styles.errorBody}>
-                {isIn ? "Clock-in tercatat. Status: tepat waktu." : "Clock-out tercatat. Sampai jumpa!"}
+                {isIn
+                  ? `Absen masuk tercatat pukul ${formatTime(new Date())} dengan status tepat waktu.`
+                  : `Absen pulang tercatat pukul ${formatTime(new Date())}. Sampai jumpa!`}
               </Text>
               <Button title="Selesai" onPress={close} />
             </>
@@ -202,6 +208,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
     padding: spacing.lg,
+    ...shadow.modal,
   },
   steps: {
     flexDirection: "row",
@@ -270,9 +277,9 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
     gap: 6,
   },
-  coords: {
-    fontSize: font.sizes.md,
-    fontWeight: font.weights.semibold,
+  distance: {
+    fontSize: font.sizes.lg,
+    fontWeight: font.weights.extrabold,
     color: colors.foreground,
     marginTop: spacing.sm,
   },

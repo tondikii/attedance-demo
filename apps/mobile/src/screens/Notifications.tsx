@@ -1,17 +1,18 @@
 /**
- * Notifications screen (2B.8 redesign). In-app inbox with unread badge,
- * mark-as-read, type icons, and proper empty state.
+ * Notifications screen (2B.8 — polish). In-app inbox with unread badge,
+ * mark-as-read, type icons, relative time, and a clean "tandai semua"
+ * action in the header.
  */
 
 import { useState } from "react";
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Screen, Card, Button, EmptyState, IconButton } from "../components/ui";
+import { Screen, Card, EmptyState, IconButton } from "../components/ui";
 import { FadeInView } from "../components/animated";
 import { colors, font, iconSizes, radius, spacing } from "../theme";
 import { mockNotifications, type MobileNotification } from "../mock/data";
-import { formatDate } from "../lib/date";
+import { formatRelativeTime } from "../lib/date";
 import { NotificationType } from "@attedance/shared";
 import type { ViewStyle } from "react-native";
 
@@ -45,7 +46,7 @@ export default function NotificationsScreen() {
         data={items}
         keyExtractor={(item) => item.id}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: spacing.md, paddingBottom: spacing.xxl + insets.bottom }}
+        contentContainerStyle={{ paddingTop: insets.top + spacing.md, paddingHorizontal: spacing.md, paddingBottom: spacing.xxl + insets.bottom }}
         ListHeaderComponent={
           <View style={styles.header}>
             <View>
@@ -55,7 +56,9 @@ export default function NotificationsScreen() {
               </Text>
             </View>
             {unread > 0 ? (
-              <Button title="Tandai semua" variant="ghost" onPress={markAllRead} style={{ marginTop: 0 }} />
+              <Pressable onPress={markAllRead} accessibilityRole="button" accessibilityLabel="Tandai semua sebagai dibaca" style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}>
+                <Text style={styles.markAll}>Tandai semua</Text>
+              </Pressable>
             ) : null}
           </View>
         }
@@ -78,7 +81,7 @@ export default function NotificationsScreen() {
                   {!item.isRead ? <View style={styles.unreadDot} /> : null}
                 </View>
                 <Text style={styles.rowBody}>{item.body}</Text>
-                <Text style={styles.rowTime}>{formatDate(new Date(item.createdAt))}</Text>
+                <Text style={styles.rowTime}>{formatRelativeTime(item.createdAt)}</Text>
               </View>
               {!item.isRead ? (
                 <IconButton name="checkmark" onPress={() => markOne(item.id)} accessibilityLabel="Tandai dibaca" size={iconSizes.md} color={colors.primary} />
@@ -94,7 +97,7 @@ export default function NotificationsScreen() {
 const styles = StyleSheet.create({
   header: {
     flexDirection: "row",
-    alignItems: "center",
+    alignItems: "flex-end",
     justifyContent: "space-between",
     marginBottom: spacing.md,
   },
@@ -108,6 +111,11 @@ const styles = StyleSheet.create({
     fontSize: font.sizes.md,
     color: colors.mutedForeground,
     marginTop: 2,
+  },
+  markAll: {
+    fontSize: font.sizes.md,
+    fontWeight: font.weights.bold,
+    color: colors.primary,
   },
   row: {
     flexDirection: "row",

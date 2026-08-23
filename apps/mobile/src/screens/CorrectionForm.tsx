@@ -19,8 +19,8 @@ import type { RootStackParamList } from "../navigation/types";
 type Props = NativeStackScreenProps<RootStackParamList, "CorrectionForm">;
 
 const KIND_OPTIONS: { value: CorrectionKind; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
-  { value: CorrectionKind.ForgotIn, label: "Lupa clock-in", icon: "log-in-outline" },
-  { value: CorrectionKind.ForgotOut, label: "Lupa clock-out", icon: "log-out-outline" },
+  { value: CorrectionKind.ForgotIn, label: "Lupa absen masuk", icon: "log-in-outline" },
+  { value: CorrectionKind.ForgotOut, label: "Lupa absen pulang", icon: "log-out-outline" },
   { value: CorrectionKind.GpsFail, label: "GPS gagal", icon: "navigate-outline" },
   { value: CorrectionKind.WrongTime, label: "Salah jam", icon: "time-outline" },
   { value: CorrectionKind.Other, label: "Lainnya", icon: "ellipsis-horizontal" },
@@ -117,7 +117,7 @@ export default function CorrectionFormScreen({ navigation }: Props) {
               >
                 <Ionicons name={proof ? "document-attach" : "add"} size={20} color={colors.primary} />
                 <Text style={styles.attachText}>
-                  {proof ? `✓ ${proof} — ketuk untuk hapus` : "Lampirkan bukti pendukung (mock)"}
+                  {proof ? `${proof} — ketuk untuk hapus` : "Lampirkan bukti pendukung"}
                 </Text>
               </Pressable>
 

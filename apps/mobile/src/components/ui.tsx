@@ -9,7 +9,9 @@ import { Ionicons } from "@expo/vector-icons";
 import {
   ActivityIndicator,
   Pressable,
+  ScrollView,
   StyleSheet,
+  Switch,
   Text,
   TextInput,
   View,
@@ -17,6 +19,7 @@ import {
   type ViewStyle,
 } from "react-native";
 import type { ReactNode } from "react";
+import { useState } from "react";
 import { colors, font, iconSizes, radius, spacing, shadow, touchTarget } from "../theme";
 
 /* ---------------------------------- Screen --------------------------------- */
@@ -94,6 +97,7 @@ const BUTTON_FG: Record<ButtonVariant, string> = {
 export function Button({ title, onPress, variant = "primary", disabled, loading, icon, style }: ButtonProps) {
   const bg = BUTTON_BG[variant];
   const fg = BUTTON_FG[variant];
+  const raised = variant !== "ghost";
   return (
     <Pressable
       onPress={disabled || loading ? undefined : onPress}
@@ -107,8 +111,14 @@ export function Button({ title, onPress, variant = "primary", disabled, loading,
           backgroundColor: variant === "ghost" ? (pressed ? colors.primarySoft : "transparent") : bg,
           borderWidth: variant === "ghost" ? 1 : 0,
           borderColor: colors.primary,
-          opacity: disabled ? 0.5 : pressed ? 0.85 : 1,
-          transform: [{ scale: pressed ? 0.985 : 1 }],
+          opacity: disabled ? 0.55 : pressed ? 0.92 : 1,
+          transform: [{ scale: pressed ? 0.975 : 1 }],
+          // Raised feel: full elevation at rest, pressed sinks down.
+          ...(raised
+            ? pressed
+              ? { elevation: 1, shadowOpacity: 0.08 }
+              : { ...shadow.button }
+            : { elevation: 0, shadowOpacity: 0 }),
         },
         style,
       ]}
@@ -162,18 +172,27 @@ interface TextFieldProps extends TextInputProps {
   rightElement?: ReactNode;
 }
 
-/** Labeled input with optional icon, error and hint. */
-export function TextField({ label, error, hint, leftIcon, rightElement, style, ...inputProps }: TextFieldProps) {
+/** Labeled input with optional icon, error, hint and focus ring. */
+export function TextField({ label, error, hint, leftIcon, rightElement, style, onFocus, onBlur, ...inputProps }: TextFieldProps) {
+  const [focused, setFocused] = useState(false);
   return (
     <View style={styles.field}>
       {label ? <Label>{label}</Label> : null}
-      <View style={[styles.inputWrap, error ? styles.inputWrapError : null]}>
+      <View style={[styles.inputWrap, error ? styles.inputWrapError : focused ? styles.inputWrapFocus : null]}>
         {leftIcon ? (
-          <Ionicons name={leftIcon} size={iconSizes.md} color={error ? colors.destructive : colors.mutedForeground} style={styles.inputIcon} />
+          <Ionicons name={leftIcon} size={iconSizes.md} color={error ? colors.destructive : focused ? colors.primary : colors.mutedForeground} style={styles.inputIcon} />
         ) : null}
         <TextInput
           placeholderTextColor={colors.mutedForeground}
           style={[styles.input, style]}
+          onFocus={(e) => {
+            setFocused(true);
+            onFocus?.(e);
+          }}
+          onBlur={(e) => {
+            setFocused(false);
+            onBlur?.(e);
+          }}
           {...inputProps}
         />
         {rightElement}
@@ -185,17 +204,30 @@ export function TextField({ label, error, hint, leftIcon, rightElement, style, .
 
 /* ------------------------------ Segmented control -------------------------- */
 
+/**
+ * Segmented control with horizontally scrollable options. Segments keep their
+ * natural width (never wrap/squeeze); when the total exceeds the viewport the
+ * row scrolls instead of truncating labels.
+ */
 export function SegmentedControl<T extends string>({
   options,
   value,
   onChange,
+  style,
 }: {
   options: { value: T; label: string }[];
   value: T;
   onChange: (v: T) => void;
+  style?: ViewStyle;
 }) {
   return (
-    <View style={styles.segmentWrap} accessibilityRole="tablist">
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      accessibilityRole="tablist"
+      style={[styles.segmentScroll, style]}
+      contentContainerStyle={styles.segmentContent}
+    >
       {options.map((opt) => {
         const active = opt.value === value;
         return (
@@ -206,11 +238,13 @@ export function SegmentedControl<T extends string>({
             accessibilityState={{ selected: active }}
             style={({ pressed }) => [styles.segment, active && styles.segmentActive, { opacity: pressed ? 0.8 : 1 }]}
           >
-            <Text style={[styles.segmentText, active && styles.segmentTextActive]}>{opt.label}</Text>
+            <Text style={[styles.segmentText, active && styles.segmentTextActive]} numberOfLines={1}>
+              {opt.label}
+            </Text>
           </Pressable>
         );
       })}
-    </View>
+    </ScrollView>
   );
 }
 
@@ -324,6 +358,104 @@ export function EmptyState({
   );
 }
 
+/* -------------------------------- Menu row --------------------------------- */
+
+/** Settings/menu row with icon, title, optional subtitle and chevron. */
+export function MenuRow({
+  icon,
+  title,
+  subtitle,
+  onPress,
+  danger,
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  title: string;
+  subtitle?: string;
+  onPress?: () => void;
+  danger?: boolean;
+}) {
+  const tint = danger ? colors.destructive : colors.primary;
+  const content = (
+    <View style={styles.menuRow}>
+      <View style={[styles.menuIcon, danger && { backgroundColor: colors.alphaBg }]}>
+        <Ionicons name={icon} size={iconSizes.md} color={tint} />
+      </View>
+      <View style={styles.menuBody}>
+        <Text style={[styles.menuTitle, danger && { color: colors.destructive }]}>{title}</Text>
+        {subtitle ? <Text style={styles.menuSubtitle}>{subtitle}</Text> : null}
+      </View>
+      {onPress ? <Ionicons name="chevron-forward" size={iconSizes.sm} color={colors.mutedForeground} /> : null}
+    </View>
+  );
+  if (!onPress) return <View style={styles.menuWrap}>{content}</View>;
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={title} style={({ pressed }) => [styles.menuWrap, { opacity: pressed ? 0.7 : 1 }]}>
+      {content}
+    </Pressable>
+  );
+}
+
+/* -------------------------------- Switch row ------------------------------- */
+
+/** Toggle row for settings (e.g., notification reminders). */
+export function SwitchRow({
+  icon,
+  title,
+  subtitle,
+  value,
+  onValueChange,
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  title: string;
+  subtitle?: string;
+  value: boolean;
+  onValueChange: (v: boolean) => void;
+}) {
+  return (
+    <View style={styles.menuRow}>
+      <View style={styles.menuIcon}>
+        <Ionicons name={icon} size={iconSizes.md} color={colors.primary} />
+      </View>
+      <View style={styles.menuBody}>
+        <Text style={styles.menuTitle}>{title}</Text>
+        {subtitle ? <Text style={styles.menuSubtitle}>{subtitle}</Text> : null}
+      </View>
+      <Switch
+        value={value}
+        onValueChange={onValueChange}
+        trackColor={{ false: colors.inactiveBg, true: colors.primarySoft }}
+        thumbColor={value ? colors.primary : colors.inactiveFg}
+        accessibilityLabel={title}
+      />
+    </View>
+  );
+}
+
+/* -------------------------------- Inline banner ---------------------------- */
+
+type BannerTone = "info" | "warning" | "danger" | "success";
+
+const BANNER_TONES: Record<BannerTone, { bg: string; fg: string; border: string; icon: keyof typeof Ionicons.glyphMap }> = {
+  info: { bg: colors.infoBg, fg: colors.infoFg, border: colors.primarySoft, icon: "information-circle-outline" },
+  warning: { bg: colors.warningBg, fg: colors.warningFg, border: colors.warningBorder, icon: "alert-circle-outline" },
+  danger: { bg: colors.alphaBg, fg: colors.alphaFg, border: colors.alphaBg, icon: "close-circle-outline" },
+  success: { bg: colors.primarySoft, fg: colors.primaryDark, border: colors.primarySoft, icon: "checkmark-circle-outline" },
+};
+
+/** Compact contextual banner (info/warning/danger/success). */
+export function InlineBanner({ tone = "info", title, body }: { tone?: BannerTone; title: string; body?: string }) {
+  const t = BANNER_TONES[tone];
+  return (
+    <View style={[styles.banner, { backgroundColor: t.bg, borderColor: t.border }]}>
+      <Ionicons name={t.icon} size={iconSizes.md} color={t.fg} style={{ marginTop: 1 }} />
+      <View style={{ flex: 1 }}>
+        <Text style={[styles.bannerTitle, { color: t.fg }]}>{title}</Text>
+        {body ? <Text style={[styles.bannerBody, { color: t.fg }]}>{body}</Text> : null}
+      </View>
+    </View>
+  );
+}
+
 /* --------------------------------- Styles ---------------------------------- */
 
 const styles = StyleSheet.create({
@@ -337,7 +469,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     padding: spacing.md,
-    ...shadow.sm,
+    ...shadow.card,
   },
   title: {
     fontSize: font.sizes.xxl,
@@ -417,6 +549,10 @@ const styles = StyleSheet.create({
   inputWrapError: {
     borderColor: colors.destructive,
   },
+  inputWrapFocus: {
+    borderColor: colors.primary,
+    borderWidth: 1.5,
+  },
   inputIcon: {
     marginRight: spacing.sm,
   },
@@ -436,24 +572,25 @@ const styles = StyleSheet.create({
     color: colors.mutedForeground,
     marginTop: spacing.xs,
   },
-  segmentWrap: {
-    flexDirection: "row",
-    backgroundColor: colors.muted,
-    borderRadius: radius.sm,
-    padding: 3,
-    marginBottom: spacing.md,
+  segmentScroll: {
+    // Flat tab strip — no container box, just an underlined active state.
+  },
+  segmentContent: {
+    flexGrow: 1,
+    justifyContent: "center",
+    paddingVertical: 4,
+    gap: spacing.sm,
   },
   segment: {
-    flex: 1,
-    minHeight: 38,
-    borderRadius: radius.sm - 2,
+    minHeight: 44,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: spacing.sm,
+    borderBottomWidth: 2,
+    borderBottomColor: "transparent",
   },
   segmentActive: {
-    backgroundColor: colors.surface,
-    ...shadow.sm,
+    borderBottomColor: colors.primary,
   },
   segmentText: {
     fontSize: font.sizes.md,
@@ -471,6 +608,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     marginBottom: spacing.sm,
     overflow: "hidden",
+    ...shadow.sm,
   },
   listItem: {
     flexDirection: "row",
@@ -525,6 +663,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginBottom: spacing.md,
+    ...shadow.sm,
   },
   emptyTitle: {
     fontSize: font.sizes.lg,
@@ -537,5 +676,59 @@ const styles = StyleSheet.create({
     marginTop: 4,
     textAlign: "center",
     lineHeight: 20,
+  },
+  menuWrap: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    marginBottom: spacing.sm,
+    overflow: "hidden",
+    ...shadow.sm,
+  },
+  menuRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: spacing.md,
+    gap: spacing.sm,
+  },
+  menuIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: radius.sm,
+    backgroundColor: colors.primarySoft,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  menuBody: {
+    flex: 1,
+  },
+  menuTitle: {
+    fontSize: font.sizes.md,
+    fontWeight: font.weights.bold,
+    color: colors.foreground,
+  },
+  menuSubtitle: {
+    fontSize: font.sizes.sm,
+    color: colors.mutedForeground,
+    marginTop: 2,
+    lineHeight: 17,
+  },
+  banner: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: spacing.sm,
+    borderWidth: 1,
+    borderRadius: radius.sm,
+    padding: spacing.md,
+  },
+  bannerTitle: {
+    fontSize: font.sizes.md,
+    fontWeight: font.weights.bold,
+  },
+  bannerBody: {
+    fontSize: font.sizes.sm,
+    marginTop: 2,
+    lineHeight: 17,
   },
 });

@@ -44,8 +44,11 @@ export default function ForgotPasswordScreen({ navigation }: Props) {
                   <Ionicons name="mail-open-outline" size={40} color={colors.primary} />
                   <Text style={styles.successTitle}>Link terkirim</Text>
                   <Text style={styles.successBody}>
-                    Link reset password telah dikirim ke {email.trim()}. (Simulasi — email asli menyusul di Fase 3.)
+                    Kami telah mengirim link reset ke {email.trim()}. Periksa kotak masuk, termasuk folder spam.
                   </Text>
+                  <View style={{ alignSelf: "stretch", marginTop: spacing.xs }}>
+                    <Button title="Saya Sudah Punya Kode" variant="secondary" onPress={() => navigation.navigate("ResetPassword")} />
+                  </View>
                 </View>
               ) : (
                 <>

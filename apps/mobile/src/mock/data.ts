@@ -64,6 +64,9 @@ export interface MobileAttendance {
   status: AttendanceStatusType;
   note: string | null;
   selfieThumb: string | null; // mock avatar color instead of real photo
+  distanceM: number | null; // distance to office at clock-in
+  accuracyM: number | null; // gps accuracy at clock-in
+  correctionNote: string | null; // admin note when corrected
 }
 
 function shiftDays(base: Date, delta: number): string {
@@ -83,18 +86,25 @@ export const mockHistory: MobileAttendance[] = Array.from({ length: 10 }, (_, in
   let clockIn: string | null = "08:50";
   let clockOut: string | null = "17:05";
   let note: string | null = null;
+  let distanceM: number | null = 42;
+  let accuracyM: number | null = 8;
+  let correctionNote: string | null = null;
   if (roll === 0) {
     status = AttendanceStatus.Late;
     clockIn = "09:20";
     note = "Terlambat 5 menit";
+    distanceM = 148;
   } else if (roll === 1) {
     status = AttendanceStatus.Alpha;
     clockIn = null;
     clockOut = null;
     note = "Belum ada kehadiran";
+    distanceM = null;
+    accuracyM = null;
   } else if (roll === 2) {
     status = AttendanceStatus.Corrected;
     note = "Dikoreksi (disetujui)";
+    correctionNote = "Catatan admin: koreksi disetujui.";
   }
   return {
     id: `att-${date}`,
@@ -104,6 +114,9 @@ export const mockHistory: MobileAttendance[] = Array.from({ length: 10 }, (_, in
     status,
     note,
     selfieThumb: index % 3 === 0 ? null : "#0d9488",
+    distanceM,
+    accuracyM,
+    correctionNote,
   };
 });
 
@@ -232,7 +245,68 @@ export const mockOfflineQueue: QueuedAction[] = [
   {
     id: "q-1",
     kind: "clock_in",
-    label: "Clock-in gagal (offline) — menunggu retry",
+    label: "Absen masuk gagal saat offline — menunggu pengiriman",
     createdAt: todayStr,
   },
 ];
+
+/* ------------------------------ Notification settings ---------------------- */
+
+export interface NotificationSettings {
+  reminderEnabled: boolean;
+  leaveResultEnabled: boolean;
+}
+
+export const mockNotificationSettings: NotificationSettings = {
+  reminderEnabled: true,
+  leaveResultEnabled: true,
+};
+
+/* ---------------------------------- FAQ ------------------------------------ */
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const mockFaq: FaqItem[] = [
+  {
+    question: "Bagaimana cara absen masuk?",
+    answer:
+      "Buka halaman Beranda, lalu tekan tombol Absen Masuk. Ambil selfie dan pastikan GPS menyala dengan akurasi tinggi. Anda harus berada dalam radius kantor untuk bisa absen.",
+  },
+  {
+    question: "Apa itu toleransi keterlambatan (grace period)?",
+    answer:
+      "Toleransi adalah kelonggaran waktu setelah jam masuk. Contoh: jam masuk 09.00 dengan toleransi 15 menit berarti Anda tetap dianggap tepat waktu jika absen sebelum 09.15.",
+  },
+  {
+    question: "Kenapa absen saya ditolak?",
+    answer:
+      "Absen ditolak jika Anda berada di luar radius kantor, akurasi GPS rendah (di atas 50 meter), atau aplikasi lokasi palsu terdeteksi. Periksa koneksi dan izin lokasi, lalu coba lagi.",
+  },
+  {
+    question: "Saya lupa absen masuk. Bagaimana?",
+    answer:
+      "Ajukan koreksi kehadiran melalui menu Ajukan → Koreksi. Pilih jenis 'Lupa absen masuk', isi alasan, lalu kirim. Admin akan meninjau dan menyetujuinya.",
+  },
+  {
+    question: "Saya sakit dan tidak bisa masuk kerja. Bagaimana?",
+    answer:
+      "Ajukan izin melalui menu Ajukan → Izin/Sakit. Pilih jenis 'Sakit', tentukan tanggal, dan tulis alasan. Anda bisa melampirkan surat dokter sebagai bukti pendukung.",
+  },
+  {
+    question: "Apa yang dimaksud status Alpha?",
+    answer:
+      "Alpha berarti tidak ada kehadiran dan tidak ada izin yang disetujui pada hari kerja tersebut. Status ini otomatis ditandai setelah jam pulang.",
+  },
+  {
+    question: "Absen saat tidak ada koneksi internet?",
+    answer:
+      "Aksi absen Anda akan diantrekan di perangkat dan dikirim otomatis saat koneksi pulih. Jika tetap gagal, Anda bisa mengajukan koreksi kehadiran.",
+  },
+];
+
+/* ------------------------------- App version -------------------------------- */
+
+export const APP_VERSION = "1.0.0 (mock)";

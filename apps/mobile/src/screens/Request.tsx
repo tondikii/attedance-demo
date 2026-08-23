@@ -1,19 +1,18 @@
 /**
- * Request hub (Ajukan tab). Single intuitive place for all submissions:
- * Izin/Sakit and Koreksi. Shows recent submissions with status, and quick
- * actions to create new ones. Replaces the scattered LeaveForm/CorrectionForm
- * entry points from the old Home quick-links grid.
+ * Request hub (Ajukan tab — polish). Single intuitive place for all
+ * submissions: Izin/Sakit and Koreksi. Shows recent submissions with
+ * status, plus tappable action cards to create new ones.
  */
 
 import { useState } from "react";
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Screen, Card, Button, StatusBadge, SegmentedControl, EmptyState } from "../components/ui";
+import { Screen, Card, StatusBadge, SegmentedControl, EmptyState } from "../components/ui";
 import { FadeInView } from "../components/animated";
 import { colors, font, iconSizes, radius, spacing } from "../theme";
 import { mockLeaves, mockCorrections, type MobileLeave, type MobileCorrection } from "../mock/data";
-import { formatDate } from "../lib/date";
+import { formatDateMedium } from "../lib/date";
 import { LeaveType } from "@attedance/shared";
 import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import type { MainTabParamList } from "../navigation/types";
@@ -48,7 +47,7 @@ export default function RequestScreen({ navigation }: Props) {
         data={items}
         keyExtractor={(item) => item.data.id}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: spacing.md, paddingBottom: spacing.xxl + insets.bottom }}
+        contentContainerStyle={{ paddingTop: insets.top + spacing.md, paddingHorizontal: spacing.md, paddingBottom: spacing.xxl + insets.bottom }}
         ListHeaderComponent={
           <View>
             <Text style={styles.pageTitle}>Ajukan</Text>
@@ -58,18 +57,18 @@ export default function RequestScreen({ navigation }: Props) {
               <PressableCard
                 icon="calendar-outline"
                 title="Izin / Sakit"
-                subtitle="Ajukan izin atau sakit"
+                subtitle="Tidak bisa hadir? Ajukan izin atau sakit"
                 onPress={openLeaveForm}
               />
               <PressableCard
                 icon="create-outline"
                 title="Koreksi"
-                subtitle="Perbaiki catatan kehadiran"
+                subtitle="Salah catatan? Ajukan perbaikan kehadiran"
                 onPress={openCorrectionForm}
               />
             </View>
 
-            <View style={{ marginTop: spacing.lg, marginBottom: spacing.sm }}>
+            <View style={{ marginTop: spacing.lg, marginBottom: spacing.md }}>
               <SegmentedControl<Tab>
                 options={[
                   { value: "leave", label: "Izin & Sakit" },
@@ -85,7 +84,7 @@ export default function RequestScreen({ navigation }: Props) {
           <EmptyState
             icon={tab === "leave" ? "calendar-outline" : "create-outline"}
             title={tab === "leave" ? "Belum ada pengajuan izin" : "Belum ada pengajuan koreksi"}
-            body={tab === "leave" ? "Ajukan izin atau sakit melalui tombol di atas." : "Ajukan koreksi kehadiran melalui tombol di atas."}
+            body={tab === "leave" ? "Ajukan izin atau sakit melalui menu di atas." : "Ajukan koreksi kehadiran melalui menu di atas."}
           />
         }
         renderItem={({ item, index }) => (
@@ -114,16 +113,19 @@ function PressableCard({
   onPress: () => void;
 }) {
   return (
-    <Card style={styles.actionCard}>
-      <View style={styles.actionIcon}>
-        <Ionicons name={icon} size={24} color={colors.primary} />
-      </View>
-      <Text style={styles.actionTitle}>{title}</Text>
-      <Text style={styles.actionSub}>{subtitle}</Text>
-      <View style={{ marginTop: spacing.sm }}>
-        <Button title="Buat" variant="secondary" onPress={onPress} />
-      </View>
-    </Card>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={title} style={({ pressed }) => ({ flex: 1, opacity: pressed ? 0.75 : 1 })}>
+      <Card style={styles.actionCard}>
+        <View style={styles.actionIcon}>
+          <Ionicons name={icon} size={24} color={colors.primary} />
+        </View>
+        <Text style={styles.actionTitle}>{title}</Text>
+        <Text style={styles.actionSub}>{subtitle}</Text>
+        <View style={styles.actionCta}>
+          <Text style={styles.actionCtaText}>Buat pengajuan</Text>
+          <Ionicons name="arrow-forward" size={14} color={colors.primary} />
+        </View>
+      </Card>
+    </Pressable>
   );
 }
 
@@ -139,8 +141,8 @@ function LeaveRow({ item }: { item: MobileLeave }) {
       </View>
       <View style={{ flex: 1 }}>
         <Text style={styles.rowTitle}>
-          {item.type === LeaveType.Sick ? "Sakit" : "Izin"} · {formatDate(new Date(item.startDate))}
-          {item.endDate !== item.startDate ? ` → ${formatDate(new Date(item.endDate))}` : ""}
+          {item.type === LeaveType.Sick ? "Sakit" : "Izin"} · {formatDateMedium(item.startDate)}
+          {item.endDate !== item.startDate ? ` → ${formatDateMedium(item.endDate)}` : ""}
         </Text>
         <Text style={styles.rowMeta} numberOfLines={2}>{item.reason}</Text>
         {item.approverNote ? <Text style={styles.rowNote}>Catatan admin: {item.approverNote}</Text> : null}
@@ -152,8 +154,8 @@ function LeaveRow({ item }: { item: MobileLeave }) {
 
 function CorrectionRow({ item }: { item: MobileCorrection }) {
   const kindLabels: Record<string, string> = {
-    forgot_in: "Lupa clock-in",
-    forgot_out: "Lupa clock-out",
+    forgot_in: "Lupa absen masuk",
+    forgot_out: "Lupa absen pulang",
     gps_fail: "GPS gagal",
     wrong_time: "Salah jam",
     other: "Lainnya",
@@ -165,7 +167,7 @@ function CorrectionRow({ item }: { item: MobileCorrection }) {
       </View>
       <View style={{ flex: 1 }}>
         <Text style={styles.rowTitle}>
-          {formatDate(new Date(item.date))} · {kindLabels[item.kind] ?? item.kind}
+          {formatDateMedium(item.date)} · {kindLabels[item.kind] ?? item.kind}
         </Text>
         <Text style={styles.rowMeta} numberOfLines={2}>{item.reason}</Text>
         {item.approverNote ? <Text style={styles.rowNote}>Catatan admin: {item.approverNote}</Text> : null}
@@ -213,6 +215,18 @@ const styles = StyleSheet.create({
     fontSize: font.sizes.sm,
     color: colors.mutedForeground,
     marginTop: 2,
+    lineHeight: 17,
+  },
+  actionCta: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    marginTop: spacing.sm + 2,
+  },
+  actionCtaText: {
+    fontSize: font.sizes.sm,
+    fontWeight: font.weights.bold,
+    color: colors.primary,
   },
   row: {
     flexDirection: "row",

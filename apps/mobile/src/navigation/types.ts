@@ -8,10 +8,12 @@ export type RootStackParamList = {
   Login: undefined;
   AcceptInvite: undefined;
   ForgotPassword: undefined;
+  ResetPassword: undefined;
   MainTabs: undefined;
   LeaveForm: undefined;
   CorrectionForm: undefined;
   HistoryDetail: { date: string };
+  Help: undefined;
 };
 
 export type MainTabParamList = {

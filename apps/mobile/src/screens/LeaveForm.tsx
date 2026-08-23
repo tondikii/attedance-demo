@@ -112,7 +112,7 @@ export default function LeaveFormScreen({ navigation }: Props) {
               >
                 <Ionicons name={attachment ? "document-attach" : "add"} size={20} color={colors.primary} />
                 <Text style={styles.attachText}>
-                  {attachment ? `✓ ${attachment} — ketuk untuk hapus` : "Lampirkan foto surat dokter (mock)"}
+                  {attachment ? `${attachment} — ketuk untuk hapus` : "Lampirkan foto surat dokter"}
                 </Text>
               </Pressable>
 

@@ -9,13 +9,14 @@ import { Ionicons } from "@expo/vector-icons";
 import { Screen, Card, Button, TextField, IconButton } from "../components/ui";
 import { FadeInView } from "../components/animated";
 import { colors, font, iconSizes, radius, spacing } from "../theme";
-import { setSession } from "../lib/auth";
+import { useAuth } from "../navigation/AuthContext";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../navigation/types";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Login">;
 
 export default function LoginScreen({ navigation }: Props) {
+  const { signIn } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -35,13 +36,12 @@ export default function LoginScreen({ navigation }: Props) {
     setLoading(true);
     // Mock: any valid combo works (Fase 3 wires real API)
     await new Promise((r) => setTimeout(r, 600));
-    await setSession({
+    await signIn({
       email: email.trim(),
       name: "Andi Pratama",
       role: "employee",
       createdAt: new Date().toISOString(),
     });
-    navigation.replace("MainTabs");
   }
 
   return (
@@ -54,7 +54,7 @@ export default function LoginScreen({ navigation }: Props) {
                 <Ionicons name="finger-print" size={32} color={colors.onPrimary} />
               </View>
               <Text style={styles.logoTitle}>Attedance</Text>
-              <Text style={styles.logoSub}>Absensi karyawan, mudah & terpercaya</Text>
+              <Text style={styles.logoSub}>Absensi karyawan yang mudah & terpercaya</Text>
             </View>
 
             <Card>
@@ -99,8 +99,13 @@ export default function LoginScreen({ navigation }: Props) {
             </Card>
 
             <View style={styles.footer}>
-              <Text style={styles.footerText}>Belum punya akun? Terima undangan dari perusahaan Anda.</Text>
-              <Button title="Terima Undangan" variant="secondary" onPress={() => navigation.navigate("AcceptInvite")} />
+              <Text style={styles.footerText}>
+                Belum punya akun?{" "}
+                <Text style={styles.link} accessibilityRole="link" onPress={() => navigation.navigate("AcceptInvite")}>
+                  Terima undangan
+                </Text>{" "}
+                dari perusahaan Anda.
+              </Text>
             </View>
           </FadeInView>
         </ScrollView>
@@ -152,6 +157,10 @@ const styles = StyleSheet.create({
     fontSize: font.sizes.sm,
     color: colors.mutedForeground,
     textAlign: "center",
-    marginBottom: spacing.sm,
+  },
+  link: {
+    color: colors.primary,
+    fontWeight: font.weights.semibold,
+    textDecorationLine: "underline",
   },
 });

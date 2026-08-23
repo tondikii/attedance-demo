@@ -5,14 +5,14 @@
   "version": "0.1.0",
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
-    "dev": "turbo run dev",
-    "build": "turbo run build",
-    "lint": "turbo run lint",
-    "typecheck": "turbo run typecheck",
-    "test": "turbo run test",
-    "db:generate": "turbo run db:generate",
-    "db:migrate": "turbo run db:migrate",
-    "db:seed": "turbo run db:seed"
+    "dev": "bun scripts/dev-cleanup.mjs && bun scripts/turbo-run.mjs run dev",
+    "build": "bun scripts/turbo-run.mjs run build",
+    "lint": "bun scripts/turbo-run.mjs run lint",
+    "typecheck": "bun scripts/turbo-run.mjs run typecheck",
+    "test": "bun scripts/turbo-run.mjs run test",
+    "db:generate": "bun scripts/turbo-run.mjs run db:generate",
+    "db:migrate": "bun scripts/turbo-run.mjs run db:migrate",
+    "db:seed": "bun scripts/turbo-run.mjs run db:seed"
   },
   "devDependencies": {
     "@types/leaflet": "^1.9.22",

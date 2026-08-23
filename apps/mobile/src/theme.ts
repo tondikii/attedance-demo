@@ -76,9 +76,9 @@ export const font = {
     sm: 12,
     md: 14,
     lg: 16,
-    xl: 20,
-    xxl: 26,
-    display: 32,
+    xl: 18,
+    xxl: 20,
+    display: 20,
   },
   weights: {
     regular: "400" as const,
@@ -103,6 +103,38 @@ export const shadow = {
     shadowOpacity: 0.1,
     shadowRadius: 6,
     elevation: 3,
+  },
+  /** Cards & list rows — gentle lift so surfaces feel raised, not flat. */
+  card: {
+    shadowColor: "#134E4A",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    elevation: 3,
+  },
+  /** Raised action buttons. Pressed state drops elevation to 1. */
+  button: {
+    shadowColor: "#0F766E",
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.22,
+    shadowRadius: 4,
+    elevation: 4,
+  },
+  /** Bottom tab bar — shadow cast upward. */
+  tabBar: {
+    shadowColor: "#0F172A",
+    shadowOffset: { width: 0, height: -3 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 12,
+  },
+  /** Modals / bottom sheets — strong lift above scrim. */
+  modal: {
+    shadowColor: "#0F172A",
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.18,
+    shadowRadius: 16,
+    elevation: 24,
   },
 } as const;
 

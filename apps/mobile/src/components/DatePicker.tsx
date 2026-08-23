@@ -7,7 +7,7 @@
 import { useState } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { colors, font, radius, spacing, touchTarget } from "../theme";
+import { colors, font, radius, shadow, spacing, touchTarget } from "../theme";
 import { formatDate } from "../lib/date";
 import { Button } from "./ui";
 
@@ -195,6 +195,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: radius.xl,
     padding: spacing.lg,
     paddingBottom: spacing.xl + 16,
+    ...shadow.modal,
   },
   sheetHeader: {
     flexDirection: "row",

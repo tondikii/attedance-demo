@@ -1,19 +1,23 @@
 /**
- * History screen (2B.5 redesign). Employee's own attendance history with
- * status filter (sync with web badge labels) and month summary header.
+ * History screen (2B.5 — polish). Employee's own attendance history with
+ * status filter (sync with web badge labels), month summary header, and
+ * tappable rows that open the full record detail.
  */
 
 import { useMemo, useState } from "react";
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Screen, Card, StatusBadge, EmptyState, SegmentedControl } from "../components/ui";
 import { FadeInView } from "../components/animated";
 import { colors, font, iconSizes, radius, spacing } from "../theme";
 import { mockHistory, type MobileAttendance } from "../mock/data";
-import { formatDate } from "../lib/date";
+import { formatDateLong, formatDateMedium } from "../lib/date";
 import { AttendanceStatus } from "@attedance/shared";
+import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
+import type { MainTabParamList } from "../navigation/types";
 
+type Props = BottomTabScreenProps<MainTabParamList, "HistoryTab">;
 type Filter = "all" | string;
 
 const FILTERS: { value: Filter; label: string }[] = [
@@ -24,9 +28,7 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: AttendanceStatus.Corrected, label: "Dikoreksi" },
 ];
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-
-export default function HistoryScreen() {
+export default function HistoryScreen({ navigation }: Props) {
   const insets = useSafeAreaInsets();
   const [filter, setFilter] = useState<Filter>("all");
 
@@ -43,7 +45,9 @@ export default function HistoryScreen() {
     return counts;
   }, []);
 
-  const monthLabel = `${MONTHS[new Date().getMonth()]} ${new Date().getFullYear()}`;
+  function openDetail(item: MobileAttendance): void {
+    navigation.getParent()?.navigate("HistoryDetail", { date: item.date });
+  }
 
   return (
     <Screen>
@@ -51,11 +55,11 @@ export default function HistoryScreen() {
         data={rows}
         keyExtractor={(item) => item.id}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ padding: spacing.md, paddingBottom: spacing.xxl + insets.bottom }}
+        contentContainerStyle={{ paddingTop: insets.top + spacing.md, paddingHorizontal: spacing.md, paddingBottom: spacing.xxl + insets.bottom }}
         ListHeaderComponent={
           <View>
             <Text style={styles.pageTitle}>Riwayat Kehadiran</Text>
-            <Text style={styles.pageSub}>Ringkasan {monthLabel}</Text>
+            <Text style={styles.pageSub}>Ringkasan bulan ini</Text>
 
             <Card style={styles.summaryCard}>
               <SummaryItem label="Tepat" value={summary[AttendanceStatus.OnTime] ?? 0} icon="checkmark-circle" color={colors.onTimeFg} />
@@ -64,31 +68,45 @@ export default function HistoryScreen() {
               <SummaryItem label="Izin/Sakit" value={(summary[AttendanceStatus.Leave] ?? 0) + (summary[AttendanceStatus.Sick] ?? 0)} icon="calendar" color={colors.leaveFg} />
             </Card>
 
-            <View style={{ marginTop: spacing.md }}>
+            <View style={{ marginTop: spacing.md, marginBottom: spacing.md }}>
               <SegmentedControl options={FILTERS} value={filter} onChange={setFilter} />
             </View>
           </View>
         }
         ListEmptyComponent={
           <View style={{ marginTop: spacing.lg }}>
-            <EmptyState icon="time-outline" title="Tidak ada riwayat" body="Tidak ada kehadiran pada filter ini." />
+            <EmptyState icon="time-outline" title="Tidak ada riwayat" body="Tidak ada kehadiran dengan filter ini. Coba filter lain." />
           </View>
         }
         renderItem={({ item, index }: { item: MobileAttendance; index: number }) => (
           <FadeInView delay={Math.min(index * 40, 320)}>
-            <Card style={styles.row}>
-              <View style={styles.thumb}>
-                <Ionicons name="person-circle" size={32} color={colors.primary} />
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.date}>{formatDate(new Date(item.date))}</Text>
-                <Text style={styles.meta}>
-                  Masuk {item.clockIn ?? "—"} · Pulang {item.clockOut ?? "—"}
-                </Text>
-                {item.note ? <Text style={styles.note}>{item.note}</Text> : null}
-              </View>
-              <StatusBadge status={item.status} />
-            </Card>
+            <Pressable
+              onPress={() => openDetail(item)}
+              accessibilityRole="button"
+              accessibilityLabel={`Detail kehadiran ${formatDateMedium(item.date)}`}
+              style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+            >
+              <Card style={styles.row}>
+                <View style={[styles.thumb, item.status === AttendanceStatus.Alpha && { backgroundColor: colors.alphaBg }]}>
+                  {item.status === AttendanceStatus.Alpha ? (
+                    <Ionicons name="close" size={18} color={colors.alphaFg} />
+                  ) : (
+                    <Ionicons name="person-circle" size={32} color={colors.primary} />
+                  )}
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.date}>{formatDateLong(item.date)}</Text>
+                  <Text style={styles.meta}>
+                    Masuk {item.clockIn ?? "—"} · Pulang {item.clockOut ?? "—"}
+                  </Text>
+                  {item.note ? <Text style={styles.note}>{item.note}</Text> : null}
+                </View>
+                <View style={{ alignItems: "flex-end", gap: spacing.xs }}>
+                  <StatusBadge status={item.status} />
+                  <Ionicons name="chevron-forward" size={iconSizes.sm} color={colors.mutedForeground} />
+                </View>
+              </Card>
+            </Pressable>
           </FadeInView>
         )}
       />
